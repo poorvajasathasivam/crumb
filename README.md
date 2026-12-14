@@ -1,20 +1,47 @@
 # crumb
 
-Save a one-line note before leaving a Git branch. When you come back, `crumb resume` shows the latest open note and the context captured with it. Crumb runs locally, uses the Git executable on your PATH, and stores history in a bundled SQLite database.
+Save where you left off on a Git branch. Crumb stores your note alongside the current commit, changed files, and diff summary. You can write the note yourself or ask your coding agent to fill it in from the current chat.
 
-## Install
+## Quick start
 
-With Rust and Git installed, run `cargo install --locked --path .` from this directory.
+### 1. Install Crumb
 
-## Pick up where you left off
+With Git and a recent stable Rust toolchain installed, clone this repository and build the CLI:
 
 ```sh
-crumb drop "Check whether the retry drops the request ID" --file src/client.rs:42 --tag retry
-crumb resume
-crumb list
-crumb show 1 --json
-crumb done
+git clone https://github.com/poorvajasathasivam/crumb.git
+cd crumb
+cargo install --locked --path .
+crumb --version
 ```
+
+If your terminal can't find `crumb`, check that Cargo's bin directory is on your `PATH`. The usual location is `~/.cargo/bin`.
+
+### 2. Try it in a Git project
+
+Open a terminal in any Git working directory and save a note:
+
+```sh
+crumb drop "Check whether the retry drops the request ID"
+crumb resume
+```
+
+You should see the note you just saved. Later, `crumb resume` on that same branch brings it back. Run `crumb done` when you've finished the work.
+
+### 3. Let your coding agent write the note
+
+In the Git project where you want to use it, run:
+
+```sh
+crumb hook install --agent
+```
+
+This adds instructions to the project's `AGENTS.md` or its existing `AGENTS.override.md`. Start a new Codex chat in that project to load the instructions.
+
+- Say **“Save a crumb”**. The agent uses the current chat to fill in the summary, relevant files, what you tried, and the next step.
+- In a later chat on the same branch, say **“Resume my crumb”**. The agent reads the latest open handoff and picks up from there.
+
+## CLI reference
 
 - `drop` records the worktree root, branch, HEAD, changed paths, and staged and unstaged diff stats. Untracked files appear in the path list. Use `--cmd` to attach a command as text and repeat `--tag` to attach several labels.
 - `resume --branch NAME` looks up another branch in this worktree. `resume --all` picks the newest open crumb across its branches. Add `--pop` to resolve the displayed crumb in the same operation.
@@ -25,14 +52,9 @@ crumb done
 
 Linked worktrees keep separate histories. Detached checkouts are grouped by commit, and a branch without commits can hold crumbs.
 
-## Hand work off to a coding agent
+## Write a detailed handoff
 
-Run `crumb hook install --agent` once per repository. This adds Crumb instructions to the project's `AGENTS.md` or its existing `AGENTS.override.md`. Start a new agent chat to load them.
-
-- Say **“Save a crumb”** to have the agent fill in a handoff from the current chat and save it on your branch.
-- Say **“Resume my crumb”** in a later chat to read the latest handoff on that branch and pick up from there.
-
-You can still write the handoff yourself:
+Use the optional fields to record more context:
 
 ```sh
 crumb drop "Investigate the 401 after token expiry" \
