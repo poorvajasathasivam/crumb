@@ -1,44 +1,37 @@
 # Breadcrumb
 
-Save where you left off on a Git branch. Breadcrumb stores your note alongside the current commit, changed files, and diff summary. You can write the note yourself or ask your coding agent to fill it in from the current chat.
+Leave yourself or your coding agent a note about where to pick up on a Git branch. Breadcrumb saves your note locally with the current commit, changed files, and a diff summary.
 
 ## Quick start
 
 ### 1. Install Breadcrumb
 
-Once the first release is published, choose an installation method. Each installs the same `crumb` command.
+Both packages install the `crumb` command. You'll need Git to use it.
 
-**pip** installs a prebuilt wheel on supported platforms. Run this in a Python virtual environment:
+**PyPI** (in an active Python virtual environment)
 
 ```sh
 python -m pip install breadcrumb-py
 ```
 
-**Homebrew** builds Breadcrumb from the release tag. Homebrew installs the build dependencies:
-
-```sh
-brew tap poorvajasathasivam/crumb https://github.com/poorvajasathasivam/crumb.git
-brew install poorvajasathasivam/crumb/breadcrumb
-```
-
-**Cargo** builds the crates.io package with Rust 1.89 or later and a C compiler:
+**crates.io** (requires Rust 1.89 or later and a C compiler)
 
 ```sh
 cargo install --locked breadcrumb
 ```
 
-Git is required at runtime. Run `crumb --version` to check the installation and `crumb --help` to see the commands.
+Run `crumb --version` to check the installation. PyPI has prebuilt wheels for macOS (Apple silicon and Intel), Linux with glibc (x86-64 and ARM64), and Windows (x86-64). If no wheel matches your system, pip can try building from source using the same build tools as Cargo.
 
 ### 2. Try it in a Git project
 
 Open a terminal in any Git working directory and save a note:
 
 ```sh
-crumb drop "Check whether the retry drops the request ID"
+crumb drop "The retry loses the request ID. Check how it builds headers."
 crumb resume
 ```
 
-You should see the note you just saved. Later, `crumb resume` on that same branch brings it back. Run `crumb done` when you've finished the work.
+When you return to that branch, `crumb resume` shows the note again, along with the saved commit and a count of the changed files. Run `crumb done` when you've finished the work.
 
 ### 3. Let your coding agent write the note
 
@@ -53,7 +46,18 @@ This adds instructions to the project's `AGENTS.md` or its existing `AGENTS.over
 - Say **“Save a breadcrumb”**. The agent uses the current chat to fill in the summary, relevant files, what you tried, and the next step.
 - In a later chat on the same branch, say **“Resume my breadcrumb”**. The agent reads the latest open handoff and picks up from there.
 
+## Homebrew
+
+If you have access to the GitHub repository, you can install from its Homebrew tap:
+
+```sh
+brew tap poorvajasathasivam/crumb https://github.com/poorvajasathasivam/crumb.git
+brew install poorvajasathasivam/crumb/breadcrumb
+```
+
 ## CLI reference
+
+Run `crumb --help` to see every command.
 
 - `drop` records the worktree root, branch, HEAD, changed paths, and staged and unstaged diff stats. Untracked files appear in the path list. Use `--cmd` to attach a command as text and repeat `--tag` to attach several labels.
 - `resume --branch NAME` looks up another branch in this worktree. `resume --all` picks the newest open breadcrumb across its branches. Add `--pop` to resolve the displayed breadcrumb in the same operation.
@@ -101,6 +105,4 @@ The default database is `$XDG_DATA_HOME/crumb/crumbs.db` on Linux, with `~/.loca
 
 ## License
 
-[MIT](LICENSE)
-
-Maintainers can find the [release instructions](RELEASING.md) in this repository.
+MIT. Source distributions include the license file. Maintainers with repository access can find the [release instructions on GitHub](https://github.com/poorvajasathasivam/crumb/blob/main/RELEASING.md).
