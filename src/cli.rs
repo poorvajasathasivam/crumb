@@ -2,7 +2,7 @@ use clap::{ArgGroup, Parser, Subcommand, ValueEnum};
 use std::path::PathBuf;
 
 #[derive(Parser)]
-#[command(version, about)]
+#[command(name = "crumb", version, about)]
 pub struct Cli {
     #[command(subcommand)]
     pub command: Command,

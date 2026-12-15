@@ -1,21 +1,33 @@
-# crumb
+# Breadcrumb
 
-Save where you left off on a Git branch. Crumb stores your note alongside the current commit, changed files, and diff summary. You can write the note yourself or ask your coding agent to fill it in from the current chat.
+Save where you left off on a Git branch. Breadcrumb stores your note alongside the current commit, changed files, and diff summary. You can write the note yourself or ask your coding agent to fill it in from the current chat.
 
 ## Quick start
 
-### 1. Install Crumb
+### 1. Install Breadcrumb
 
-With Git and a recent stable Rust toolchain installed, clone this repository and build the CLI:
+Once the first release is published, choose an installation method. Each installs the same `crumb` command.
+
+**pip** installs a prebuilt wheel on supported platforms. Run this in a Python virtual environment:
 
 ```sh
-git clone https://github.com/poorvajasathasivam/crumb.git
-cd crumb
-cargo install --locked --path .
-crumb --version
+python -m pip install breadcrumb-py
 ```
 
-If your terminal can't find `crumb`, check that Cargo's bin directory is on your `PATH`. The usual location is `~/.cargo/bin`.
+**Homebrew** builds Breadcrumb from the release tag. Homebrew installs the build dependencies:
+
+```sh
+brew tap poorvajasathasivam/crumb https://github.com/poorvajasathasivam/crumb.git
+brew install poorvajasathasivam/crumb/breadcrumb
+```
+
+**Cargo** builds the crates.io package with Rust 1.89 or later and a C compiler:
+
+```sh
+cargo install --locked breadcrumb
+```
+
+Git is required at runtime. Run `crumb --version` to check the installation and `crumb --help` to see the commands.
 
 ### 2. Try it in a Git project
 
@@ -38,19 +50,19 @@ crumb hook install --agent
 
 This adds instructions to the project's `AGENTS.md` or its existing `AGENTS.override.md`. Start a new Codex chat in that project to load the instructions.
 
-- Say **“Save a crumb”**. The agent uses the current chat to fill in the summary, relevant files, what you tried, and the next step.
-- In a later chat on the same branch, say **“Resume my crumb”**. The agent reads the latest open handoff and picks up from there.
+- Say **“Save a breadcrumb”**. The agent uses the current chat to fill in the summary, relevant files, what you tried, and the next step.
+- In a later chat on the same branch, say **“Resume my breadcrumb”**. The agent reads the latest open handoff and picks up from there.
 
 ## CLI reference
 
 - `drop` records the worktree root, branch, HEAD, changed paths, and staged and unstaged diff stats. Untracked files appear in the path list. Use `--cmd` to attach a command as text and repeat `--tag` to attach several labels.
-- `resume --branch NAME` looks up another branch in this worktree. `resume --all` picks the newest open crumb across its branches. Add `--pop` to resolve the displayed crumb in the same operation.
+- `resume --branch NAME` looks up another branch in this worktree. `resume --all` picks the newest open breadcrumb across its branches. Add `--pop` to resolve the displayed breadcrumb in the same operation.
 - `list --resolved` includes resolved history. Use `--all-repos` to list across worktrees from any directory and `--limit N` to change the default limit of 20.
-- `done [ID]` resolves the specified crumb or the newest open one on the current branch. `done --all` resolves all open crumbs on that branch.
+- `done [ID]` resolves the specified breadcrumb or the newest open one on the current branch. `done --all` resolves all open breadcrumbs on that branch.
 - `show ID` displays full details. With `--json`, it emits structured data and Unix timestamps.
-- `clean --older-than 30` prunes crumbs that were resolved more than 30 days ago.
+- `clean --older-than 30` prunes breadcrumbs that were resolved more than 30 days ago.
 
-Linked worktrees keep separate histories. Detached checkouts are grouped by commit, and a branch without commits can hold crumbs.
+Linked worktrees keep separate histories. Detached checkouts are grouped by commit, and a branch without commits can hold breadcrumbs.
 
 ## Write a detailed handoff
 
@@ -86,3 +98,9 @@ crumb drop "Check why validation failed" --last-fail --stderr-file check.stderr
 ## Storage
 
 The default database is `$XDG_DATA_HOME/crumb/crumbs.db` on Linux, with `~/.local/share` as the default data directory. On macOS it is `~/Library/Application Support/crumb/crumbs.db`. Set `CRUMB_DB` to an absolute path to use a separate database.
+
+## License
+
+[MIT](LICENSE)
+
+Maintainers can find the [release instructions](RELEASING.md) in this repository.

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "breadcrumb-py"
+dynamic = ["version", "description", "readme"]
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.urls]
+Repository = "https://github.com/poorvajasathasivam/crumb"
+
+[tool.maturin]
+bindings = "bin"

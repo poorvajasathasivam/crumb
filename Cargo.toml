@@ -1,8 +1,17 @@
 [package]
-name = "crumb"
+name = "breadcrumb"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.89"
 description = "Local Git breadcrumbs for picking up interrupted work"
+license = "MIT"
+repository = "https://github.com/poorvajasathasivam/crumb"
+readme = "README.md"
+include = ["src/**", "README.md", "RELEASING.md", "LICENSE*", "pyproject.toml"]
+
+[[bin]]
+name = "crumb"
+path = "src/main.rs"
 
 [dependencies]
 anyhow = "1.0"

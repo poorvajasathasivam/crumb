@@ -44,7 +44,7 @@ pub fn json(out: &mut impl Write, crumb: Option<&Crumb>) -> anyhow::Result<()> {
 fn summary(out: &mut impl Write, crumb: &Crumb) -> io::Result<()> {
     writeln!(
         out,
-        "Crumb #{} · {} · {} · {}",
+        "Breadcrumb #{} · {} · {} · {}",
         crumb.id,
         inline(&crumb.branch),
         age(crumb.created_at),
