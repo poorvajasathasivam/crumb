@@ -8,7 +8,7 @@ Leave yourself or your coding agent a note about where to pick up on a Git branc
 
 Both packages install the `crumb` command. You'll need Git to use it.
 
-**PyPI** (in an active Python virtual environment)
+**[PyPI](https://pypi.org/project/breadcrumb-py/)** (in an active Python virtual environment)
 
 ```sh
 python -m pip install breadcrumb-py
